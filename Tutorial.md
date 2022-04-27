@@ -18,8 +18,7 @@
 
 ## __How to Use__
 
-First we should learn how to write and run a program using this language,
-click to see the [__tutorial__](#tutorial).
+First we should learn how to write and run a program using this language, click to see the [__tutorial__](#tutorial).
 
 Input this command to run scripts __directly__:
 
@@ -87,15 +86,11 @@ if(os.platform()=="windows")
 
 ## __Tutorial__
 
-Nasal is really __easy__ to learn.
-Reading this tutorial will not takes you over 15 minutes.
-__If you have learnt C/C++/Javascript before, this will take less time.__
-You could totally use it after reading this simple tutorial:
+Nasal is really __easy__ to learn. Reading this tutorial will not takes you over 15 minutes. __If you have learnt C/C++/Javascript before, this will take less time.__ You could totally use it after reading this simple tutorial:
 
 ### __basic value type__
 
-__`vm_none`__ is error type.
-This type is used to interrupt the execution of virtual machine and will not be created by user program.
+__`vm_none`__ is error type. This type is used to interrupt the execution of virtual machine and will not be created by user program.
 
 __`vm_nil`__ is a null type. It means nothing.
 
@@ -189,14 +184,9 @@ var f=func(args...){
 }
 ```
 
-__`vm_upval`__ is a special type that used to store upvalues.
-This type is only used in `nasal_vm` to make sure closure runs correctly.
+__`vm_upval`__ is a special type that used to store upvalues. This type is only used in `nasal_vm` to make sure closure runs correctly.
 
-__`vm_obj`__ is a special type that stores user data.
-This means you could use other complex C/C++ data types in nasal.
-This type is used when you are trying to add a new data structure into nasal,
-so this type is often created by native-function that programmed in C/C++ by library developers.
-You could see how to write your own native-functions below.
+__`vm_obj`__ is a special type that stores user data. This means you could use other complex C/C++ data types in nasal. This type is used when you are trying to add a new data structure into nasal, so this type is often created by native-function that programmed in C/C++ by library developers. You could see how to write your own native-functions below.
 
 ```javascript
 var my_new_obj=func(){
@@ -215,8 +205,7 @@ Nasal has basic math operators `+` `-` `*` `/` and a special operator `~` that l
 (1+2)*(3+4)
 ```
 
-For conditional expressions, operators `==` `!=` `<` `>` `<=` `>=` are used to compare two values.
-`and` `or` have the same function as C/C++ `&&` `||`, link comparations together.
+For conditional expressions, operators `==` `!=` `<` `>` `<=` `>=` are used to compare two values. `and` `or` have the same function as C/C++ `&&` `||`, link comparations together.
 
 ```javascript
 1+1 and 0;
@@ -265,8 +254,7 @@ The last one is often used to swap two variables.
 
 ### __conditional expression__
 
-In nasal there's a new key word `elsif`.
-It has the same functions as `else if`.
+In nasal there's a new key word `elsif`. It has the same functions as `else if`.
 
 ```javascript
 if(1){
@@ -310,8 +298,7 @@ foreach(var i;elem)
 
 ### __subvec__
 
-Use index to search one element in the string will get the __ascii number__ of this character.
-If you want to get the character, use built-in function chr().
+Use index to search one element in the string will get the __ascii number__ of this character. If you want to get the character, use built-in function chr().
 
 ```javascript
 a[-1,1,0:2,0:,:3,:,nil:8,3:nil,nil:nil];
@@ -320,8 +307,7 @@ a[-1,1,0:2,0:,:3,:,nil:8,3:nil,nil:nil];
 
 ### __special function call__
 
-This is of great use but is not very efficient
-(because hashmap use string as the key to compare).
+This is of great use but is not very efficient (because hashmap use string as the key to compare).
 
 ```javascript
 f(x:0,y:nil,z:[]);
@@ -336,8 +322,7 @@ func(x,y){return x+y}(0,1);
 func(x){return 1/(1+math.exp(-x));}(0.5);
 ```
 
-There's an interesting test file `y-combinator.nas`,
-try it for fun:
+There's an interesting test file `y-combinator.nas`, try it for fun:
 
 ```javascript
 var fib=func(f){
@@ -354,8 +339,7 @@ var fib=func(f){
 
 ### __closure__
 
-Closure means you could get the variable that is not in the local scope of a function that you called.
-Here is an example, result is `1`:
+Closure means you could get the variable that is not in the local scope of a function that you called. Here is an example, result is `1`:
 
 ```javascript
 var f=func(){
@@ -384,10 +368,7 @@ var student=func(n,a){
 
 Also there's another way to OOP, that is `trait`.
 
-When a hash has a member named `parents` and the value type is vector,
-then when you are trying to find a member that is not in this hash,
-virtual machine will search the member in `parents`.
-If there is a hash that has the member, you will get the member's value.
+When a hash has a member named `parents` and the value type is vector, then when you are trying to find a member that is not in this hash, virtual machine will search the member in `parents`. If there is a hash that has the member, you will get the member's value.
 
 Using this mechanism, we could OOP like this, the result is `114514`:
 
@@ -407,9 +388,7 @@ var class={
 };
 ```
 
-First virtual machine cannot find member `set` in hash `a`, but in `a.parents` there's a hash `trait` has the member `set`, so we get the `set`.
-variable `me` points to hash `a`, so we change the `a.val`.
-And `get` has the same process.
+First virtual machine cannot find member `set` in hash `a`, but in `a.parents` there's a hash `trait` has the member `set`, so we get the `set`. Variable `me` points to hash `a`, so we change the `a.val`. And `get` has the same process.
 
 ```javascript
 var a=class.new();
@@ -419,9 +398,7 @@ println(a.get());
 
 ### __native functions__
 
-This part shows how we add native functions in this nasal interpreter.
-If you are interested in this part, this may help you.
-And...
+This part shows how we add native functions in this nasal interpreter. If you are interested in this part, this may help you. And...
 
 __CAUTION:__ If you want to add your own functions __without__ changing the source code of the interpreter, see the __`module`__ after this part.
 
@@ -488,8 +465,7 @@ var print=func(elems...){
 };
 ```
 
-In fact the arguments that `__builtin_print` uses are not necessary.
-So writting it like this is also right:
+In fact the arguments that `__builtin_print` uses are not necessary. So writting it like this is also right:
 
 ```javascript
 var print=func(elems...){
@@ -497,22 +473,17 @@ var print=func(elems...){
 };
 ```
 
-If you don't warp built-in function in a normal nasal function,
-this built-in function may cause a fault when searching arguments,
-which will cause __segmentation error__.
+If you don't warp built-in function in a normal nasal function, this built-in function may cause a fault when searching arguments, which will cause __segmentation error__.
 
-Use `import("filename.nas")` to get the nasal file including your built-in functions,
-then you could use it.
+Use `import("filename.nas")` to get the nasal file including your built-in functions, then you could use it.
 
 version 6.5 update:
 
 Use `gc::builtin_alloc` in builtin function if this function uses alloc more than one time.
 
-When running a builtin function,alloc will run more than one time,
-this may cause mark-sweep in `gc::alloc`.
+When running a builtin function,alloc will run more than one time, this may cause mark-sweep in `gc::alloc`.
 
-The value got before will be collected,but stil in use in this builtin function,
-this is a fatal error.
+The value got before will be collected,but stil in use in this builtin function, this is a fatal error.
 
 So use `gc::builtin_alloc` in builtin functions to allocate a new object.
 
@@ -542,8 +513,7 @@ nasal_ref builtin_keys(nasal_ref* local,nasal_gc& gc)
 
 ### __modules(for library developers)__
 
-If there is only one way to add your own functions into nasal,
-that is really inconvenient.
+If there is only one way to add your own functions into nasal, that is really inconvenient.
 
 Luckily, we have developed some useful native-functions to help you add modules that created by you.
 
@@ -559,8 +529,7 @@ var dylib=
 };
 ```
 
-Aha, as you could see, these functions are used to load dynamic libraries into the nasal runtime and execute.
-Let's see how they work.
+Aha, as you could see, these functions are used to load dynamic libraries into the nasal runtime and execute. Let's see how they work.
 
 First, write a cpp file that you want to generate the dynamic lib, take the `fib.cpp` as the example(example codes are in `./module`):
 
