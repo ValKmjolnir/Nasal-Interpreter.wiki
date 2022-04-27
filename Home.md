@@ -10,8 +10,7 @@
 
 ## __Introduction__
 
-__[Nasal](http://wiki.flightgear.org/Nasal_scripting_language)__
-is an ECMAscript-like programming language that used in __[FlightGear](https://www.flightgear.org/)__. This language is designed by __[Andy Ross](https://github.com/andyross)__.
+__[Nasal](http://wiki.flightgear.org/Nasal_scripting_language)__ is an ECMAscript-like programming language that used in __[FlightGear](https://www.flightgear.org/)__. This language is designed by __[Andy Ross](https://github.com/andyross)__.
 
 The interpreter is totally rewritten by __[ValKmjolnir](https://github.com/ValKmjolnir)__ using `C++`(`-std=c++11`) without reusing the code in __[Andy Ross's nasal interpreter](<https://github.com/andyross/nasal>)__. But we really appreciate that Andy created this amazing programming language and his interpreter project.
 
