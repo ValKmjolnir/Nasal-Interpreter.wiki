@@ -34,18 +34,19 @@ If want help, input `h` to get help.
 
 ```bash
 <option>
-        h,    help      | get help
-        bt,   backtrace | get function call trace
-        c,    continue  | run program until break point or exit
-        f,    file      | see all the compiled files
-        g,    global    | see global values
-        l,    local     | see local values
-        u,    upval     | see upvalue
-        a,    all       | show global,local and upvalue
-        n,    next      | execute next bytecode
-        q,    exit      | exit debugger
+        h,   help      | get help
+        bt,  backtrace | get function call trace
+        c,   continue  | run program until break point or exit
+        f,   file      | see all the compiled files
+        g,   global    | see global values
+        l,   local     | see local values
+        u,   upval     | see upvalue
+        r,   register  | show vm register detail
+        a,   all       | show global,local and upvalue
+        n,   next      | execute next bytecode
+        q,   exit      | exit debugger
 <option> <filename> <line>
-        bk,   break     | set break point
+        bk,  break     | set break point
 ```
 
 When running the debugger, you could see what is on stack. This will help you debugging or learning how the vm works:
@@ -75,5 +76,21 @@ vm stack(0x7fffe05e3190<sp+79>, limit 5, total 6):
   0x00000052    | num  | 0
   0x00000051    | nil  |
   0x00000050    | nil  |
+>>
+```
+
+Also you could use `r` to see the status of vm registers:
+
+```javascript
+>> r
+registers(main):
+  [ pc     ]    | pc   | 0x0
+  [ global ]    | addr | 0x7fffcbae3ce0
+  [ localr ]    | addr | 0x0
+  [ memr   ]    | addr | 0x0
+  [ funcr  ]    | nil  |
+  [ upvalr ]    | nil  |
+  [ canary ]    | addr | 0x7fffcbb03cd0
+  [ top    ]    | addr | 0x7fffcbae3ce0
 >>
 ```

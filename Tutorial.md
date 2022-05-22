@@ -34,7 +34,7 @@ Use these commands to get version of interpreter:
    /  \/ / _` / __|/ _` | |
   / /\  / (_| \__ \ (_| | |
   \_\ \/ \__,_|___/\__,_|_|
-nasal ver : 9.0
+nasal ver : 10.0
 c++ std   : 201103
 thanks to : https://github.com/andyross/nasal
 code repo : https://github.com/ValKmjolnir/Nasal-Interpreter
@@ -48,6 +48,9 @@ Use these commands to get help(see more debug commands in help):
 > ./nasal -h | --help
 
 ```bash
+     ,--#-,
+<3  / \____\  <3
+    |_|__A_|
 nasal <option>
 option:
     -h, --help    | get help.
