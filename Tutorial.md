@@ -302,9 +302,10 @@ foreach(var i;elem)
 
 ### __subvec__
 
-Use index to search one element in the string will get the __ascii number__ of this character. If you want to get the character, use built-in function chr().
+Nasal provides this special syntax to help user generate a new vector by getting values by one index or getting values by indexes in a range from an old vector. If there's only one index in the bracket, then we will get the value directly. Use index to search one element in the string will get the __ascii number__ of this character. If you want to get the character, use built-in function `chr()`.
 
 ```javascript
+a[0];
 a[-1,1,0:2,0:,:3,:,nil:8,3:nil,nil:nil];
 "hello world"[0];
 ```
