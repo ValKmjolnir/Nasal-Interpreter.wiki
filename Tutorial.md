@@ -433,7 +433,7 @@ This part shows how we add native functions in this nasal interpreter. If you ar
 
 __CAUTION:__ If you want to add your own functions __without__ changing the source code of the interpreter, see the __`module`__ after this part.
 
-If you really want to change source code, check built-in functions in lib.nas and see the example below.
+If you really want to change source code, check built-in functions in `lib.nas` and see the example below.
 
 Definition:
 
