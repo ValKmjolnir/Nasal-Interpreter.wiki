@@ -194,7 +194,7 @@ __`vm_obj`__ is a special type that stores user data. This means you could use o
 
 ```javascript
 var my_new_obj=func(){
-    return __builtin_my_obj();
+    return __my_obj();
 }
 var obj=my_new_obj();
 ```
@@ -499,24 +499,24 @@ struct func
     nasal_ref (*func)(nasal_ref*,nasal_gc&);
 } builtin[]=
 {
-    {"__builtin_print",builtin_print},
+    {"__print",builtin_print},
     {nullptr,          nullptr      }
 };
 ```
 
-At last,warp the `__builtin_print` in a nasal file:
+At last,warp the `__print` in a nasal file:
 
 ```javascript
 var print=func(elems...){
-    return __builtin_print(elems);
+    return __print(elems);
 };
 ```
 
-In fact the arguments that `__builtin_print` uses are not necessary. So writting it like this is also right:
+In fact the arguments that `__print` uses are not necessary. So writting it like this is also right:
 
 ```javascript
 var print=func(elems...){
-    return __builtin_print;
+    return __print;
 };
 ```
 
@@ -560,10 +560,10 @@ After 2021/12/3, there are some new functions added to `lib.nas`:
 ```javascript
 var dylib=
 {
-    dlopen:  func(libname){return __builtin_dlopen;},
-    dlsym:   func(lib,sym){return __builtin_dlsym; },
-    dlclose: func(lib){return __builtin_dlclose;   },
-    dlcall:  func(funcptr,args...){return __builtin_dlcall}
+    dlopen:  func(libname){return __dlopen;},
+    dlsym:   func(lib,sym){return __dlsym; },
+    dlclose: func(lib){return __dlclose;   },
+    dlcall:  func(funcptr,args...){return __dlcall}
 };
 ```
 

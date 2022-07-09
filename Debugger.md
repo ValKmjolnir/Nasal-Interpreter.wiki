@@ -23,7 +23,7 @@ next bytecode:
         0x00000002:     02 00 00 00 02      intl   0x2 (lib.nas:5)
         0x00000003:     0d 00 00 00 00      para   0x0 ("filename") (lib.nas:5)
         0x00000004:     32 00 00 00 07      jmp    0x7 (lib.nas:5)
-        0x00000005:     40 00 00 00 24      callb  0x24 <__builtin_import@0x419b20> (lib.nas:6)
+        0x00000005:     40 00 00 00 24      callb  0x24 <__import@0x419b20> (lib.nas:6)
         0x00000006:     4a 00 00 00 00      ret    0x0 (lib.nas:6)
         0x00000007:     03 00 00 00 00      loadg  0x0 (lib.nas:5)
 vm stack(0x7fffe05e3190<sp+79>, limit 5, total 0)
