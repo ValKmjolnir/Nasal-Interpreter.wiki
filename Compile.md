@@ -6,19 +6,17 @@ Better choose the latest update of the interpreter. Download the source and buil
 
 __CAUTION__: If want to use the release zip/tar.gz file to build the interpreter, please read the [__Release Notes__](#release-notes) below to make sure this release file has no fatal bugs. There are some tips to fix the release manually.
 
-[![please use MinGW](https://www.mingw-w64.org/header.svg)](https://www.mingw-w64.org/ "PLEASE USE MINGW ON WINDOWS!")
+![g++](https://img.shields.io/badge/GNU-g++-A42E2B?style=flat-square&logo=GNU)
+![clang++](https://img.shields.io/badge/LLVM-clang++-262D3A?style=flat-square&logo=LLVM)
+![vs](https://img.shields.io/badge/Visual_Studio-MSVC-5C2D91?style=flat-square&logo=visualstudio)
 
-__PLEASE USE MINGW ON WINDOWS!__
+Use g++(`MinGW-w64`) or MSVC(`Visual Studio`) on __`Windows`__ platform. Download MinGW-w64 [__HERE__](https://www.mingw-w64.org/downloads/)(Visual Studio also has this).
 
-![g++](https://img.shields.io/badge/GNU-g++-A42E2B?style=flat-square&logo=GNU) ![clang++](https://img.shields.io/badge/LLVM-clang++-262D3A?style=flat-square&logo=LLVM)
+> $(CXX) -std=c++11 -O3 main.cpp -o nasal.exe -fno-exceptions -static
 
-Use g++ on __`Windows`__(`MinGW-w64`) platform. Download MinGW-w64 [__HERE__](https://www.mingw-w64.org/downloads/). (otherwise don't blame me for not reminding YOU 👿 )
+Or use g++/clang++ on __`linux/macOS/Unix`__ platform (we suggest clang).
 
-> g++ -std=c++11 -O3 main.cpp -o nasal.exe -fno-exceptions -static
-
-Or use g++/clang++ on __`linux/macOS/Unix`__ platform.
-
-> [cpp compiler] -std=c++11 -O3 main.cpp -o nasal -fno-exceptions -ldl
+> $(CXX) -std=c++11 -O3 main.cpp -o nasal -fno-exceptions -ldl
 
 Or using makefile,`mingw32-make` is __`Windows(MinGW-w64)`__ platform's `make`:
 
@@ -29,3 +27,17 @@ Or using makefile,`mingw32-make` is __`Windows(MinGW-w64)`__ platform's `make`:
 on __`linux/macOS/Unix`__:
 
 > make nasal
+
+You could choose which compiler you want to use by add this after the command:
+
+> CXX=clang++
+>
+> CXX=g++
+>
+> CXX=...
+
+If you think `-O3` isn't that safe and stable, you could choose:
+
+> make stable-release
+>
+> mingw32-make stable-release-mingw
