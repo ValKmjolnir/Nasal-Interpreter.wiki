@@ -1,25 +1,30 @@
-# __Nasal-Interpreter wiki__
+# __Introduction__
 
-```C++
-       __                _
-    /\ \ \__ _ ___  __ _| |
-   /  \/ / _` / __|/ _` | |
-  / /\  / (_| \__ \ (_| | |
-  \_\ \/ \__,_|___/\__,_|_|
-```
+![star](https://img.shields.io/github/stars/ValKmjolnir/Nasal-Interpreter?style=flat-square&logo=github)
+![fork](https://img.shields.io/github/forks/ValKmjolnir/Nasal-Interpreter?style=flat-square&logo=github)
+![issue](https://img.shields.io/github/issues/ValKmjolnir/Nasal-Interpreter?style=flat-square&logo=github)
+![pr](https://img.shields.io/github/issues-pr/ValKmjolnir/Nasal-Interpreter?style=flat-square&logo=github)
 
-## __Introduction__
+[Nasal](http://wiki.flightgear.org/Nasal_scripting_language)
+is an ECMAscript-like language used in [FlightGear](https://www.flightgear.org/).
+The designer is [Andy Ross](https://github.com/andyross).
+This interpreter is rewritten by [ValKmjolnir](https://github.com/ValKmjolnir) using `C++`(`-std=c++17`).
+We really appreciate that Andy created this amazing programming language: [Andy Ross's nasal interpreter](https://github.com/andyross/nasal).
 
-__[Nasal](http://wiki.flightgear.org/Nasal_scripting_language)__ is an ECMAscript-like programming language that used in __[FlightGear](https://www.flightgear.org/)__. This language is designed by __[Andy Ross](https://github.com/andyross)__.
+Old version of this project uses __MIT license__ (2019/7 ~ 2021/5/4 ~ 2023/5). Now it uses __GPL v2 license__ (since 2023/6).
 
-The interpreter is totally rewritten by __[ValKmjolnir](https://github.com/ValKmjolnir)__ using `C++`(`-std=c++11`) without reusing the code in __[Andy Ross's nasal interpreter](<https://github.com/andyross/nasal>)__. But we really appreciate that Andy created this amazing programming language and his interpreter project.
+## __Why writing this Nasal interpreter?__
 
-Now this project uses __MIT license__ (2021/5/4). Edit it if you want, use this project to learn or create more interesting things (But don't forget me XD).
+2019 summer,
+members in [FGPRC](https://www.fgprc.org/) told me that it is hard to debug with nasal-console in Flightgear,
+especially when checking syntax errors.
+So i wrote a new interpreter to help checking syntax error and  runtime error.
 
-### __Why writing this nasal interpreter?__
+I wrote the lexer, parser and
+bytecode virtual machine to help checking errors.
+We found it much easier to debug.
 
-In 2019 summer holiday, members in __[FGPRC](https://www.fgprc.org/)__ told me that it is hard to debug with nasal-console in Flightgear, especially when checking syntax errors. So i tried to write a new interpreter to help them checking syntax error and even, runtime error.
-
-I wrote the lexer, parser and bytecode virtual machine(there was an ast-interpreter, but deleted after v4.0) to help checking errors. We found it much easier to check syntax and runtime errors before copying nasal-codes in nasal-console in Flightgear to test.
-
-Also, you could use this language to write some interesting programs and run them without the lib of Flightgear. You could add your own modules to make this interpreter a useful tool in your own projects (such as a script in a game just as Flightgear does).
+You could also use this language to write some
+interesting programs and run them without the lib of Flightgear.
+You could add your own modules to make
+the interpreter a useful tool in your own projects.

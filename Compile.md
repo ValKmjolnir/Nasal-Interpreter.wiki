@@ -1,43 +1,31 @@
-# __How to Compile__
-
-![windows](https://img.shields.io/badge/Microsoft-Windows-green?style=flat-square&logo=windows) ![macOS](https://img.shields.io/badge/Apple%20Inc.-MacOS-green?style=flat-square&logo=apple) ![linux](https://img.shields.io/badge/GNU-Linux-green?style=flat-square&logo=GNU)
-
-Better choose the latest update of the interpreter. Download the source and build it! It's quite easy to build this interpreter.
-
-__CAUTION__: If want to use the release zip/tar.gz file to build the interpreter, please read the [__Release Notes__](#release-notes) below to make sure this release file has no fatal bugs. There are some tips to fix the release manually.
+# __Compile__
 
 ![g++](https://img.shields.io/badge/GNU-g++-A42E2B?style=flat-square&logo=GNU)
 ![clang++](https://img.shields.io/badge/LLVM-clang++-262D3A?style=flat-square&logo=LLVM)
 ![vs](https://img.shields.io/badge/Visual_Studio-MSVC-5C2D91?style=flat-square&logo=visualstudio)
 
-Use g++(`MinGW-w64`) or MSVC(`Visual Studio`) on __`Windows`__ platform. Download MinGW-w64 [__HERE__](https://www.mingw-w64.org/downloads/)(Visual Studio also has this).
+Better download the latest update source of the interpreter and build it! It's quite easy to build this interpreter, what you need are only two things: C++ compiler and the `make`. There is no third-party library used in this project.
 
-> $(CXX) -std=c++11 -O3 main.cpp -o nasal.exe -fno-exceptions -static
+## __Windows (MinGW-w64)__
 
-Or use g++/clang++ on __`linux/macOS/Unix`__ platform (we suggest clang).
+![windows](https://img.shields.io/badge/Microsoft-Windows-green?style=flat-square&logo=windows)
 
-> $(CXX) -std=c++11 -O3 main.cpp -o nasal -fno-exceptions -ldl
+Make sure thread model is `posix thread model`, otherwise no thread library exists.
 
-Or using makefile,`mingw32-make` is __`Windows(MinGW-w64)`__ platform's `make`:
+> mingw32-make nasal.exe -j4
 
-> mingw32-make nasal.exe
->
-> mingw32-make.exe nasal.exe
+## __Windows (Visual Studio)__
 
-on __`linux/macOS/Unix`__:
+![windows](https://img.shields.io/badge/Microsoft-Windows-green?style=flat-square&logo=windows)
 
-> make nasal
+There is a CMakelists.txt to create project.
 
-You could choose which compiler you want to use by add this after the command:
+## __Linux / macOS / Unix__
 
-> CXX=clang++
->
-> CXX=g++
->
-> CXX=...
+![linux](https://img.shields.io/badge/GNU-Linux-green?style=flat-square&logo=GNU) ![macOS](https://img.shields.io/badge/Apple%20Inc.-MacOS-green?style=flat-square&logo=apple)
 
-If you think `-O3` isn't that safe and stable, you could choose:
+> make -j
 
-> make stable-release
->
-> mingw32-make stable-release-mingw
+You could choose which compiler you want to use:
+
+> make nasal CXX=... -j
